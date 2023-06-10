@@ -1,16 +1,17 @@
-import * as core from '@strudel.cycles/core'
-import * as mini from '@strudel.cycles/mini'
-import * as webaudio from '@strudel.cycles/webaudio'
-import * as tonal from '@strudel.cycles/tonal'
+import * as core from '@strudel.cycles/core';
+import * as mini from '@strudel.cycles/mini';
+import * as webaudio from '@strudel.cycles/webaudio';
+import * as tonal from '@strudel.cycles/tonal';
 
 import { controls, repl, evalScope } from '@strudel.cycles/core';
 import { getAudioContext, webaudioOutput, initAudioOnFirstClick } from '@strudel.cycles/webaudio';
 import { transpiler } from '@strudel.cycles/transpiler';
-import tune from './tune.mjs';
 
 const ctx = getAudioContext();
 const input = document.getElementById('text');
-input.innerHTML = tune;
+input.innerHTML = `await samples('github:tidalcycles/Dirt-Samples/master')
+sound("bd!2 hh*2 sd")
+`;
 initAudioOnFirstClick();
 
 evalScope(
