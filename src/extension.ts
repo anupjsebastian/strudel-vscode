@@ -161,66 +161,26 @@ class StrudelPanel {
 	}
 
 	private _getHtmlForWebview(webview: vscode.Webview, code: string) {
-		// Local path to main script run in the webview
 		const scriptPathOnDisk = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.min.js');
-
-		// And the uri we use to load this script in the webview
 		const scriptUri = webview.asWebviewUri(scriptPathOnDisk);
 
-		// Local path to css styles
 		// const stylesPathMainPath = vscode.Uri.joinPath(this._extensionUri, 'media', 'vscode.css');
-
-		// Uri to load styles into webview
 		// const stylesMainUri = webview.asWebviewUri(stylesPathMainPath);
-
-		// Use a nonce to only allow specific scripts to be run
-		// const nonce = getNonce();
 
 		return `<!DOCTYPE html>
 		<html lang="en">
 		  <head>
 			<meta charset="UTF-8" />
-			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-			<title>Vite Vanilla Strudel REPL</title>
-			<script type="module" crossorigin src="${scriptUri}"></script>
 		  </head>
-		  <body style="margin: 0; background: #222">
-			<div style="display: grid; height: 100vh">
-			  <textarea
-				id="text"
-				style="font-size: 2em; border: 0; color: white; background: transparent; outline: none; padding: 20px"
-				spellcheck="false"
-			  ></textarea>
+		  <body>
+			<div>
+			  <textarea id="text" cols="80" rows="10" style="background-color: gray;" spellcheck="false">
+			  </textarea>
 			</div>
-			<button
-			  id="start"
-			  style="
-				position: absolute;
-				border-radius: 10px;
-				top: 20px;
-				right: 20px;
-				padding: 20px;
-				border: 2px solid white;
-				background: transparent;
-				color: white;
-				cursor: pointer;
-			  "
-			>
-			  evaluate
-			</button>
+			<button id="start">evaluate</button>
 			<div id="output"></div>
-			
+			<script type="module" src="${scriptUri}"></script>
 		  </body>
-		</html>
-		`;
+		</html>`;
 	}
 }
-
-// function getNonce() {
-// 	let text = '';
-// 	const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-// 	for (let i = 0; i < 32; i++) {
-// 		text += possible.charAt(Math.floor(Math.random() * possible.length));
-// 	}
-// 	return text;
-// }

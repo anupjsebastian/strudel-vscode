@@ -12,7 +12,7 @@ The extension is not published yet on a marketplace, you must install it manuall
 git clone https://framagit.org/roipoussiere/strudel-vscode
 cd strudel-vscode
 pnpm install
-pnpm build
+pnpm run build
 ```
 
 ## Usage
