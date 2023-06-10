@@ -14,8 +14,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "strudel.helloWorld",
-        "title": "Hello World"
+        "command": "strudel.open",
+        "title": "Open Strudel panel"
       }
     ]
   },
