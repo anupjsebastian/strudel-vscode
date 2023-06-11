@@ -13,6 +13,11 @@
   "categories": [ "Other" ],
   "keywords": [ "vscode", "strudel", "tidal", "music", "livecoding", "algorave" ],
   "contributes": {
+    "configurationDefaults": {
+      "files.associations": {
+        "*.std": "javascript"
+      }
+    },
 		"views": {
 			"explorer": [
 				{
@@ -91,7 +96,7 @@
           "when": "strudel.status == playing"
         }
       ]
-  }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
