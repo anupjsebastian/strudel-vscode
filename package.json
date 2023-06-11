@@ -1,16 +1,17 @@
 {
   "name": "strudel-vscode",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.58.0" },
+  "license": "MIT",
   "displayName": "Strudel VSCode",
   "description": "VSCode extension to write and play Strudel tunes",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.79.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [],
+  "icon": "assets/strudel_icon_128.png",
   "main": "./out/extension.js",
+  "homepage": "https://framagit.org/roipoussiere/strudel-vscode",
+  "bugs": "https://framagit.org/roipoussiere/strudel-vscode/-/issues",
+  "repository": "https://framagit.org/roipoussiere/strudel-vscode",
+  "categories": [ "Other" ],
+  "keywords": [ "vscode", "strudel", "tidal", "music", "livecoding", "algorave" ],
   "contributes": {
 		"views": {
 			"explorer": [
