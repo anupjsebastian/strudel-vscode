@@ -25,6 +25,10 @@
       {
         "command": "strudel.play",
         "title": "Play Strudel tune"
+      },
+      {
+        "command": "strudel.stop",
+        "title": "Stop Strudel tune"
       }
     ]
   },

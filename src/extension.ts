@@ -7,10 +7,14 @@ export function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(
 		vscode.window.registerWebviewViewProvider(StrudelViewProvider.viewType, provider));
 
-	context.subscriptions.push(
-		vscode.commands.registerCommand('strudel.play', () => {
-			provider.play();
-		}));
+	context.subscriptions.push(vscode.commands.registerCommand('strudel.play', () => {
+		provider.play();
+	}));
+
+	context.subscriptions.push(vscode.commands.registerCommand('strudel.stop', () => {
+		provider.stop();
+	}));
+	
 }
 
 class StrudelViewProvider implements vscode.WebviewViewProvider {
@@ -50,6 +54,13 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		if (this._view) {
 			console.log('play');
 			this._view.webview.postMessage({ command: 'play' });
+		}
+	}
+
+	public stop() {
+		if (this._view) {
+			console.log('stop');
+			this._view.webview.postMessage({ command: 'stop' });
 		}
 	}
 
