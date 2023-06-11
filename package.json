@@ -40,6 +40,12 @@
           "group": "navigation@0",
           "title": "Play Strudel tune",
           "when": "strudel.status == started"
+        },
+        {
+          "command": "strudel.stop",
+          "group": "navigation@0",
+          "title": "Stop Strudel tune",
+          "when": "strudel.status == playing"
         }
       ]
   }

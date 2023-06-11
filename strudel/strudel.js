@@ -47,6 +47,10 @@ window.addEventListener('message', event => {
 				console.log('eval', tune);
 				evaluate(tune);
 				start();
+				vscode.postMessage({
+					type: 'status',
+					value: 'playing'
+				});		
 			} else {
 				vscode.postMessage({
 					type: 'warning',
@@ -56,6 +60,10 @@ window.addEventListener('message', event => {
 			break;
 		case 'stop':
 			stop();
-			break;
+			vscode.postMessage({
+				type: 'status',
+				value: 'started'
+			});		
+		break;
 		}
 });
