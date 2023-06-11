@@ -22,21 +22,18 @@ const { evaluate } = repl({
 const tune = `await samples('github:tidalcycles/Dirt-Samples/master')
 sound("bd!2 hh*2 sd")`;
 
-function play() {
-  ctx.resume();
-  console.log('eval', tune);
-  evaluate(tune);
-}
-
-document.getElementById('strudel-play').addEventListener('click', target => play());
+document.getElementById('strudel-enable').addEventListener('change', event => {
+  if (event.target.checked) {
+    ctx.resume();
+  }
+});
 
 window.addEventListener('message', event => {
   const message = event.data;
   switch (message.command) {
       case 'play':
-        // not working since html moved in webview view
-        // maybe related to autoplay policy
-        play();
+        console.log('eval', tune);
+        evaluate(tune);
         break;
   }
 });

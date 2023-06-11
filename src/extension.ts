@@ -63,7 +63,8 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		return `<!DOCTYPE html>
 		<html lang="en">
 		  <body>
-		    <button id="strudel-play">play</button>
+		    <input type="checkbox" id="strudel-enable" name="strudel-enable"/>
+			<label for="strudel-enable">Enable player</label>
 			<script type="module" src="${scriptUri}"></script>
 		  </body>
 		</html>`;
