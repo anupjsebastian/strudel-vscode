@@ -27,6 +27,11 @@ export function activate(context: vscode.ExtensionContext): void {
 	context.subscriptions.push(strudelStatusBar);
 	provider.updateStatus('disconnected');
 	strudelStatusBar.show();
+
+	vscode.workspace.getConfiguration().update('files.associations', {
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		'*.std': 'javascript'
+	}, false);
 }
 
 class StrudelViewProvider implements vscode.WebviewViewProvider {
