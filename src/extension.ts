@@ -46,7 +46,10 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 				case 'warning':
 					vscode.window.showWarningMessage(data.value);
 					return;
-			}
+				case 'error':
+					vscode.window.showErrorMessage(data.value);
+					return;
+				}
 		});
 	}
 
@@ -75,7 +78,7 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		<link href="${stylesUri}" rel="stylesheet">
 	</head>
 	<body>
-		<button id="strudel-connect"">🔌 Connect audio</button>
+		<button id="strudel-connect">🔌 Connect audio</button>
 		<script type="module" src="${scriptUri}"></script>
 	</body>
 </html>

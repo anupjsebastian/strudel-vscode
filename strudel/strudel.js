@@ -23,7 +23,16 @@ const tune = `await samples('github:tidalcycles/Dirt-Samples/master')
 sound("bd!2 hh*2 sd")`;
 
 document.getElementById('strudel-connect').addEventListener('click', event => {
-	start();
+	setPattern(tune);
+	try {
+		start();
+		event.target.innerText = '✅ Connected';
+	} catch (error) {
+		vscode.postMessage({
+			type: 'error',
+			value: error.message
+		});
+	}
 });
 
 window.addEventListener('message', event => {
