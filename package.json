@@ -42,19 +42,19 @@
       "editor/title": [
         {
           "command": "strudel.play",
-          "group": "navigation",
+          "group": "navigation@1",
           "title": "Play Strudel tune",
           "when": "resourceExtname == .std && strudel.status == started"
         },
         {
           "command": "strudel.update",
-          "group": "navigation",
+          "group": "navigation@0",
           "title": "Update Strudel tune",
           "when": "resourceExtname == .std && strudel.status == playing"
         },
         {
           "command": "strudel.stop",
-          "group": "navigation",
+          "group": "navigation@1",
           "title": "Stop Strudel tune",
           "when": "strudel.status == playing"
         }
