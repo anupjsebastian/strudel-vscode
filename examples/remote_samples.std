@@ -1,0 +1,2 @@
+await samples('github:tidalcycles/Dirt-Samples/master')
+sound("bd!2 hh*2 sd")
