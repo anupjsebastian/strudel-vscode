@@ -11,31 +11,32 @@ import { transpiler } from '@strudel.cycles/transpiler';
 
 const ctx = getAudioContext();
 initAudioOnFirstClick();
-
-evalScope(
-  controls,
-  core,
-  mini,
-  webaudio,
-  tonal,
-);
+evalScope(controls, core, mini, webaudio, tonal);
 
 const { evaluate } = repl({
   defaultOutput: webaudioOutput,
   getTime: () => ctx.currentTime,
-  transpiler,
+  transpiler
 });
 
 const tune = `await samples('github:tidalcycles/Dirt-Samples/master')
 sound("bd!2 hh*2 sd")`;
 
+function play() {
+  ctx.resume();
+  console.log('eval', tune);
+  evaluate(tune);
+}
+
+document.getElementById('strudel-play').addEventListener('click', target => play());
+
 window.addEventListener('message', event => {
   const message = event.data;
   switch (message.command) {
       case 'play':
-        ctx.resume();
-        console.log('eval', tune);
-        evaluate(tune);
+        // not working since html moved in webview view
+        // maybe related to autoplay policy
+        play();
         break;
   }
 });

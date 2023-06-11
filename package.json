@@ -12,11 +12,16 @@
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
+		"views": {
+			"explorer": [
+				{
+					"type": "webview",
+					"id": "strudel.strudelView",
+					"name": "Strudel View"
+				}
+			]
+		},
     "commands": [
-      {
-        "command": "strudel.open",
-        "title": "Open Strudel panel"
-      },
       {
         "command": "strudel.play",
         "title": "Play Strudel tune"
