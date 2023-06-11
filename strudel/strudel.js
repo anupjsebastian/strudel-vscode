@@ -20,12 +20,9 @@ const repl = _repl({
 	transpiler
 });
 
-const tune = `await samples('github:tidalcycles/Dirt-Samples/master')
-sound("bd!2 hh*2 sd")`;
-
 function connect() {
 	try {
-		repl.setPattern(tune);
+		repl.setPattern(' ');
 		repl.start();
 		vscode.postMessage({
 			type: 'status',
@@ -41,7 +38,7 @@ function connect() {
 	return false;
 }
 
-function play() {
+function play(tune) {
 	if (getAudioContext().state === 'running') {
 		console.log('eval', tune);
 		try {
@@ -94,7 +91,7 @@ window.addEventListener('message', event => {
 	const message = event.data;
 	switch (message.command) {
 		case 'play':
-			play();
+			play(message.data);
 			break;
 		case 'stop':
 			stop();

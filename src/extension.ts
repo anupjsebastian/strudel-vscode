@@ -58,7 +58,7 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 	public play() {
 		if (this._view) {
-			this._view.webview.postMessage({ command: 'play' });
+			this._view.webview.postMessage({ command: 'play', data: this.getCode() });
 		}
 	}
 
@@ -66,6 +66,11 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		if (this._view) {
 			this._view.webview.postMessage({ command: 'stop' });
 		}
+	}
+
+	public getCode() {
+        const editor = vscode.window.activeTextEditor;
+		return editor ? editor.document.getText() : null;
 	}
 
 	private _getHtmlForWebview(webview: vscode.Webview) {
