@@ -30,7 +30,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	provider.updateStatus('disconnected');
 	strudelStatusBar.show();
 
-	logger = vscode.window.createOutputChannel("Strudel");
+	logger = vscode.window.createOutputChannel("Strudel", "strudelLogger");
 	logger.show();
 }
 
@@ -64,7 +64,7 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 					vscode.window.showErrorMessage(data.value);
 					return;
 				case 'log':
-					logger.appendLine(data.value);
+					logger.appendLine(data.value.replace(/^%c/, ''));
 				}
 		});
 	}

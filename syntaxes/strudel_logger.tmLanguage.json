@@ -1,0 +1,15 @@
+{
+    "scopeName": "text.strudel.log",
+    "fileTypes": ["log"],
+    "name": "Strudell log",
+    "patterns": [{
+        "match": "^\\[cyclist\\].*$",
+        "name": "markup.changed"
+    }, {
+        "match": "^\\[eval\\].*$",
+        "name": "markup.inserted"
+    }, {
+        "match": "^\\[sampler\\].*$",
+        "name": "markup.deleted"
+    }]
+}
