@@ -1,0 +1,19 @@
+button {
+    /* mimick VSCode buttons style */
+    color: #ffffff;
+    background-color: #0078d4;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    line-height: 1.75em;
+    border-style: solid;
+    border-color: #ffffff12;
+    border-radius: 2px;
+    border-width: 1px;
+    margin-top: 0.8em;
+    padding-top: 0.1em;
+}
+
+button:hover {
+    background-color: #0078d4e6;
+}

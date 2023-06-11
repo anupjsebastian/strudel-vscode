@@ -68,16 +68,19 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		const scriptPathOnDisk = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.min.js');
 		const scriptUri = webview.asWebviewUri(scriptPathOnDisk);
 
-		// const stylesPathMainPath = vscode.Uri.joinPath(this._extensionUri, 'media', 'vscode.css');
-		// const stylesMainUri = webview.asWebviewUri(stylesPathMainPath);
+		const stylesPathMainPath = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.css');
+		const stylesUri = webview.asWebviewUri(stylesPathMainPath);
 
 		return `<!DOCTYPE html>
-		<html lang="en">
-		  <body>
-		    <input type="checkbox" id="strudel-enable" name="strudel-enable"/>
-			<label for="strudel-enable">Enable player</label>
-			<script type="module" src="${scriptUri}"></script>
-		  </body>
-		</html>`;
+<html lang="en">
+	<head>
+		<link href="${stylesUri}" rel="stylesheet">
+	</head>
+	<body>
+		<button id="strudel-connect"">🔌 Connect audio</button>
+		<script type="module" src="${scriptUri}"></script>
+	</body>
+</html>
+		`;
 	}
 }

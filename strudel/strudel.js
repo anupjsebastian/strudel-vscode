@@ -22,25 +22,17 @@ const { scheduler, evaluate, start, stop, pause, setCps, setPattern } = repl({
 const tune = `await samples('github:tidalcycles/Dirt-Samples/master')
 sound("bd!2 hh*2 sd")`;
 
-document.getElementById('strudel-enable').addEventListener('change', event => {
-	if (event.target.checked) {
-		start();
-	} else {
-		stop();
-	}
+document.getElementById('strudel-connect').addEventListener('click', event => {
+	start();
 });
 
 window.addEventListener('message', event => {
 	const message = event.data;
-	const isPlayerEnabled = document.getElementById('strudel-enable').checked;
-
 	switch (message.command) {
 		case 'play':
-			if (isPlayerEnabled) {
-				console.log('eval', tune);
-				evaluate(tune);
-				start();
-			}
+			console.log('eval', tune);
+			evaluate(tune);
+			start();
 			break;
 		case 'stop':
 			stop();
