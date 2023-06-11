@@ -30,7 +30,7 @@ export function activate(context: vscode.ExtensionContext): void {
 	provider.updateStatus('disconnected');
 	strudelStatusBar.show();
 
-	logger = vscode.window.createOutputChannel("Strudel", "strudelLogger");
+	logger = vscode.window.createOutputChannel("Strudel", "strudelLog");
 	logger.show();
 }
 

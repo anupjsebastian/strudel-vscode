@@ -34,7 +34,7 @@
         }
       },
       {
-        "id": "strudelLogger"
+        "id": "strudelLog"
       }
     ],
     "grammars": [
@@ -44,9 +44,9 @@
         "path": "./syntaxes/strudel.tmLanguage.json"
       },
       {
-        "language": "strudelLogger",
+        "language": "strudelLog",
         "scopeName": "text.strudel.log",
-        "path": "./syntaxes/strudel_logger.tmLanguage.json"
+        "path": "./syntaxes/strudel_log.tmLanguage.json"
       }
     ],
     "commands": [

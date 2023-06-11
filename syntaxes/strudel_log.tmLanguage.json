@@ -1,7 +1,7 @@
 {
     "scopeName": "text.strudel.log",
     "fileTypes": ["log"],
-    "name": "Strudell log",
+    "name": "Strudel log",
     "patterns": [{
         "match": "^\\[cyclist\\].*$",
         "name": "markup.changed"
