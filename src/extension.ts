@@ -1,5 +1,7 @@
 import * as vscode from 'vscode';
 
+const STRUDEL_FILES_EXT = 'std';
+
 export function activate(context: vscode.ExtensionContext) {
 
 	const provider = new StrudelViewProvider(context.extensionUri);
@@ -70,7 +72,10 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 	public getCode() {
         const editor = vscode.window.activeTextEditor;
-		return editor ? editor.document.getText() : null;
+		if (editor && editor.document.fileName.split('.').pop() === STRUDEL_FILES_EXT) {
+			return editor.document.getText();
+		}
+		return null;
 	}
 
 	private _getHtmlForWebview(webview: vscode.Webview) {

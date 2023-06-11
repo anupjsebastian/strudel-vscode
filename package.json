@@ -39,7 +39,7 @@
           "command": "strudel.play",
           "group": "navigation@0",
           "title": "Play Strudel tune",
-          "when": "strudel.status == started"
+          "when": "strudel.status == started && resourceExtname == .std"
         },
         {
           "command": "strudel.stop",
