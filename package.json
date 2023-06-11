@@ -22,6 +22,17 @@
 				}
 			]
 		},
+    "languages": [
+      {
+        "id": "strudel",
+        "extensions": [".std"],
+        "aliases": ["Strudel", "std"],
+        "icon": {
+          "dark": "assets/strudel_icon_32.png",
+          "light": "assets/strudel_icon_32.png"
+        }
+      }
+    ],
     "commands": [
       {
         "command": "strudel.update",
