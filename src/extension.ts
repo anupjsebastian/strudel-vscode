@@ -41,25 +41,23 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 		webviewView.webview.html = this._getHtmlForWebview(webviewView.webview);
 
-		// webviewView.webview.onDidReceiveMessage(data => {
-		// 	switch (data.type) {
-		// 		case 'play':
-		// 			vscode.window.activeTextEditor?.insertSnippet(new vscode.SnippetString(`#${data.value}`));
-		// 			break;
-		// 	}
-		// });
+		webviewView.webview.onDidReceiveMessage(data => {
+			switch (data.type) {
+				case 'warning':
+					vscode.window.showWarningMessage(data.value);
+					return;
+			}
+		});
 	}
 
 	public play() {
 		if (this._view) {
-			console.log('play');
 			this._view.webview.postMessage({ command: 'play' });
 		}
 	}
 
 	public stop() {
 		if (this._view) {
-			console.log('stop');
 			this._view.webview.postMessage({ command: 'stop' });
 		}
 	}

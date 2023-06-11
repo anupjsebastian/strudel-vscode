@@ -7,7 +7,7 @@ import { controls, repl, evalScope } from '@strudel.cycles/core';
 import { getAudioContext, webaudioOutput, initAudioOnFirstClick } from '@strudel.cycles/webaudio';
 import { transpiler } from '@strudel.cycles/transpiler';
 
-// const vscode = acquireVsCodeApi();
+const vscode = acquireVsCodeApi();
 
 const ctx = getAudioContext();
 initAudioOnFirstClick();
@@ -30,9 +30,16 @@ window.addEventListener('message', event => {
 	const message = event.data;
 	switch (message.command) {
 		case 'play':
-			console.log('eval', tune);
-			evaluate(tune);
-			start();
+			if (getAudioContext().state === 'running') {
+				console.log('eval', tune);
+				evaluate(tune);
+				start();
+			} else {
+				vscode.postMessage({
+					type: 'warning',
+					value: 'Please connect audio in the Strudel panel first (explorer tab).'
+				});
+			}
 			break;
 		case 'stop':
 			stop();
