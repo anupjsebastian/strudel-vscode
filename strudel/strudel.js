@@ -20,6 +20,8 @@ const repl = _repl({
 	transpiler
 });
 
+let tune = '';
+
 function connect() {
 	try {
 		repl.setPattern(' ');
@@ -38,7 +40,7 @@ function connect() {
 	return false;
 }
 
-function play(tune) {
+function play() {
 	if (getAudioContext().state === 'running') {
 		console.log('eval', tune);
 		try {
@@ -91,7 +93,11 @@ window.addEventListener('message', event => {
 	const message = event.data;
 	switch (message.command) {
 		case 'play':
-			play(message.data);
+			play();
+			break;
+		case 'update':
+			tune = message.data;
+			play();
 			break;
 		case 'stop':
 			stop();

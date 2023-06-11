@@ -23,6 +23,11 @@
 		},
     "commands": [
       {
+        "command": "strudel.update",
+        "title": "Update Strudel tune",
+        "icon": "$(debug-restart)"
+      },
+      {
         "command": "strudel.play",
         "title": "Play Strudel tune",
         "icon": "$(debug-start)"
@@ -34,16 +39,22 @@
       }
     ],
     "menus": {
-      "editor/title/run": [
+      "editor/title": [
         {
           "command": "strudel.play",
-          "group": "navigation@0",
+          "group": "navigation",
           "title": "Play Strudel tune",
-          "when": "strudel.status == started && resourceExtname == .std"
+          "when": "resourceExtname == .std && strudel.status == started"
+        },
+        {
+          "command": "strudel.update",
+          "group": "navigation",
+          "title": "Update Strudel tune",
+          "when": "resourceExtname == .std && strudel.status == playing"
         },
         {
           "command": "strudel.stop",
-          "group": "navigation@0",
+          "group": "navigation",
           "title": "Stop Strudel tune",
           "when": "strudel.status == playing"
         }
