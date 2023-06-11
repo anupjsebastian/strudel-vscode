@@ -1,12 +1,51 @@
-# strudel README
+# Strudel extension for VSCode
 
-VSCode extension to write and run Strudel tunes
+A VSCode/VSCodium extension to write and run [Strudel](https://strudel.tidalcycles.org/) tunes for live coding.
 
-This is a work in progress.
+## Installation
 
-## Installing the extension
+TBC
 
-The extension is not published yet on a marketplace, you must install it manually.
+## Usage
+
+Once the Strudel extension is installed, you can create or open some tunes. You must name them using the `.std` extension in order to allow the VSCode extension to recognize them.
+
+![](images/explorer.png)
+
+Then click on the `Connect audio` button in the Strudel panel (exporer tab).
+
+![](images/connect.png)
+
+Great! Now you can play, stop or upload your tunes, using the buttons on the upper-right corner.
+
+![](images/play.png) ![](images/stop.png)
+
+You can also use keyboard shortcuts:
+- `ctrl-enter`: play, update;
+- `ctrl-.`: stop
+
+Those are configurable in VSCode settings.
+
+You can also look at the Output panel for the Strudel console:
+
+![](./images/logs.png)
+
+## Features
+
+- attempt to integrate as well as possible with the VSCode IDE;
+- JS and Strudel keywords hightligting;
+- Colorized Strudel console.
+
+<!-- ## Extension Settings -->
+
+## Contributing
+
+### Feedback
+
+- issues and suggestion on [Framagit](https://framagit.org/roipoussiere/strudel-vscode/-/issues) (GitLab instance)
+- say hello to `@roipoussiere` on the Strudel Discord :)
+
+### Code
 
 ```
 git clone https://framagit.org/roipoussiere/strudel-vscode
@@ -14,22 +53,3 @@ cd strudel-vscode
 pnpm install
 pnpm run build
 ```
-
-## Usage
-
-- hit `F5`.
-- press `ctrl-shift-P` then select `Open strudel panel`.
-
-You should see the Strudel repl and be able to play tunes with it.
-
-## Features
-
-Difficult to install and bugs everywhere. It's just a POC.
-
-## Requirements
-
-- VSCode or VSCodium
-- git
-- pnpm
-
-<!-- ## Extension Settings -->
