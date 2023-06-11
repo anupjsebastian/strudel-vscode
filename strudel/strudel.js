@@ -7,11 +7,9 @@ import { controls, repl, evalScope } from '@strudel.cycles/core';
 import { getAudioContext, webaudioOutput, initAudioOnFirstClick } from '@strudel.cycles/webaudio';
 import { transpiler } from '@strudel.cycles/transpiler';
 
+// const vscode = acquireVsCodeApi();
+
 const ctx = getAudioContext();
-const input = document.getElementById('text');
-input.innerHTML = `await samples('github:tidalcycles/Dirt-Samples/master')
-sound("bd!2 hh*2 sd")
-`;
 initAudioOnFirstClick();
 
 evalScope(
@@ -27,8 +25,17 @@ const { evaluate } = repl({
   getTime: () => ctx.currentTime,
   transpiler,
 });
-document.getElementById('start').addEventListener('click', () => {
-  ctx.resume();
-  console.log('eval', input.value);
-  evaluate(input.value);
+
+const tune = `await samples('github:tidalcycles/Dirt-Samples/master')
+sound("bd!2 hh*2 sd")`;
+
+window.addEventListener('message', event => {
+  const message = event.data;
+  switch (message.command) {
+      case 'play':
+        ctx.resume();
+        console.log('eval', tune);
+        evaluate(tune);
+        break;
+  }
 });

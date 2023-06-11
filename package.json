@@ -16,6 +16,10 @@
       {
         "command": "strudel.open",
         "title": "Open Strudel panel"
+      },
+      {
+        "command": "strudel.play",
+        "title": "Play Strudel tune"
       }
     ]
   },

@@ -7,13 +7,13 @@ export function activate(context: vscode.ExtensionContext) {
 		})
 	);
 
-	// context.subscriptions.push(
-	// 	vscode.commands.registerCommand('strudel.stop', () => {
-	// 		if (StrudelPanel.currentPanel) {
-	// 			StrudelPanel.currentPanel.stop();
-	// 		}
-	// 	})
-	// );
+	context.subscriptions.push(
+		vscode.commands.registerCommand('strudel.play', () => {
+			if (StrudelPanel.currentPanel) {
+				StrudelPanel.currentPanel.play();
+			}
+		})
+	);
 
 	if (vscode.window.registerWebviewPanelSerializer) {
 		// Make sure we register a serializer in activation event
@@ -115,11 +115,9 @@ class StrudelPanel {
 		);
 	}
 
-	// public stop() {
-	// 	// Send a message to the webview webview.
-	// 	// You can send any JSON serializable data.
-	// 	this._panel.webview.postMessage({ command: 'stop' });
-	// }
+	public play() {
+		this._panel.webview.postMessage({ command: 'play' });
+	}
 
 	public dispose() {
 		StrudelPanel.currentPanel = undefined;
@@ -169,16 +167,7 @@ class StrudelPanel {
 
 		return `<!DOCTYPE html>
 		<html lang="en">
-		  <head>
-			<meta charset="UTF-8" />
-		  </head>
 		  <body>
-			<div>
-			  <textarea id="text" cols="80" rows="10" style="background-color: gray;" spellcheck="false">
-			  </textarea>
-			</div>
-			<button id="start">evaluate</button>
-			<div id="output"></div>
 			<script type="module" src="${scriptUri}"></script>
 		  </body>
 		</html>`;
