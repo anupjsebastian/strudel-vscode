@@ -2,13 +2,15 @@ import * as vscode from 'vscode';
 
 const STRUDEL_FILES_EXT = 'std';
 let strudelStatusBar: vscode.StatusBarItem;
+let logger: vscode.OutputChannel;
 
 export function activate(context: vscode.ExtensionContext): void {
 
 	const provider = new StrudelViewProvider(context.extensionUri);
 
 	context.subscriptions.push(
-		vscode.window.registerWebviewViewProvider(StrudelViewProvider.viewType, provider));
+		vscode.window.registerWebviewViewProvider(StrudelViewProvider.viewType, provider)
+	);
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.play', () => {
 		provider.updateTune();
@@ -27,6 +29,9 @@ export function activate(context: vscode.ExtensionContext): void {
 	context.subscriptions.push(strudelStatusBar);
 	provider.updateStatus('disconnected');
 	strudelStatusBar.show();
+
+	logger = vscode.window.createOutputChannel("Strudel");
+	logger.show();
 }
 
 class StrudelViewProvider implements vscode.WebviewViewProvider {
@@ -58,6 +63,8 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 				case 'error':
 					vscode.window.showErrorMessage(data.value);
 					return;
+				case 'log':
+					logger.appendLine(data.value);
 				}
 		});
 	}

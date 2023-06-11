@@ -8,8 +8,20 @@ import { getAudioContext, webaudioOutput, initAudioOnFirstClick } from '@strudel
 import { transpiler } from '@strudel.cycles/transpiler';
 
 const vscode = acquireVsCodeApi();
-
 const ctx = getAudioContext();
+
+console.defaultLog = console.log.bind(console);
+console.logs = [];
+
+console.log = function() {
+    console.defaultLog.apply(console, arguments);
+    console.logs.push(Array.from(arguments));
+	vscode.postMessage({
+		type: 'log',
+		value: arguments[0]
+	});
+};
+
 initAudioOnFirstClick();
 evalScope(controls, core, mini, webaudio, tonal);
 
