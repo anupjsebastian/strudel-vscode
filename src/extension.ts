@@ -1,8 +1,9 @@
 import * as vscode from 'vscode';
 
 const STRUDEL_FILES_EXT = 'std';
+let strudelStatusBar: vscode.StatusBarItem;
 
-export function activate(context: vscode.ExtensionContext) {
+export function activate(context: vscode.ExtensionContext): void {
 
 	const provider = new StrudelViewProvider(context.extensionUri);
 
@@ -10,18 +11,22 @@ export function activate(context: vscode.ExtensionContext) {
 		vscode.window.registerWebviewViewProvider(StrudelViewProvider.viewType, provider));
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.play', () => {
-		provider.update();
-		provider.play();
+		provider.updateTune();
+		provider.playTune();
 	}));
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.update', () => {
-		provider.update();
+		provider.updateTune();
 	}));
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.stop', () => {
-		provider.stop();
+		provider.stopTune();
 	}));
 	
+	strudelStatusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
+	context.subscriptions.push(strudelStatusBar);
+	provider.updateStatus('disconnected');
+	strudelStatusBar.show();
 }
 
 class StrudelViewProvider implements vscode.WebviewViewProvider {
@@ -30,15 +35,9 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 	private _view?: vscode.WebviewView;
 
-	constructor(
-		private readonly _extensionUri: vscode.Uri,
-	) { }
+	constructor(private readonly _extensionUri: vscode.Uri) { }
 
-	public resolveWebviewView(
-		webviewView: vscode.WebviewView,
-		context: vscode.WebviewViewResolveContext,
-		_token: vscode.CancellationToken,
-	) {
+	public resolveWebviewView(webviewView: vscode.WebviewView): void {
 		this._view = webviewView;
 
 		webviewView.webview.options = {
@@ -46,12 +45,12 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 			localResourceRoots: [ this._extensionUri ]
 		};
 
-		webviewView.webview.html = this._getHtmlForWebview(webviewView.webview);
+		webviewView.webview.html = this.getWebviewHtml(webviewView.webview);
 
 		webviewView.webview.onDidReceiveMessage(data => {
 			switch (data.type) {
 				case 'status':
-					vscode.commands.executeCommand('setContext', 'strudel.status', data.value);
+					this.updateStatus(data.value);
 					return;
 				case 'warning':
 					vscode.window.showWarningMessage(data.value);
@@ -63,33 +62,59 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		});
 	}
 
-	public update() {
+	public updateTune(): void {
 		if (this._view) {
 			this._view.webview.postMessage({ command: 'update', data: this.getCode() });
 		}
 	}
 
-	public play() {
+	public playTune(): void {
 		if (this._view) {
 			this._view.webview.postMessage({ command: 'play' });
 		}
 	}
 
-	public stop() {
+	public stopTune(): void {
 		if (this._view) {
 			this._view.webview.postMessage({ command: 'stop' });
 		}
 	}
 
-	public getCode() {
+	public updateStatus(status: string) {
+		vscode.commands.executeCommand('setContext', 'strudel.status', status);
+		switch (status) {
+			case 'disconnected':
+				strudelStatusBar.text = '🎵 Audio disconnected';
+				break;
+			case 'started':
+				strudelStatusBar.text = '🎵 Stopped';
+				break;
+			case 'playing':
+				strudelStatusBar.text = `🎵 Playing ${ this.getActiveFileName() }`;
+				break;
+			default:
+				vscode.window.showErrorMessage('Unknow status');
+				break;
+		}
+	}
+
+	private getActiveFileName(): string {
+		const editor = vscode.window.activeTextEditor;
+		if (editor) {
+			return editor.document.fileName.split('/').pop() || '';
+		}
+		return '';
+	}
+
+	private getCode(): string {
         const editor = vscode.window.activeTextEditor;
 		if (editor && editor.document.fileName.split('.').pop() === STRUDEL_FILES_EXT) {
 			return editor.document.getText();
 		}
-		return null;
+		return '';
 	}
 
-	private _getHtmlForWebview(webview: vscode.Webview) {
+	private getWebviewHtml(webview: vscode.Webview): string {
 		const scriptPathOnDisk = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.min.js');
 		const scriptUri = webview.asWebviewUri(scriptPathOnDisk);
 
