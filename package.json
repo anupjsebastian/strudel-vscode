@@ -14,11 +14,6 @@
   "keywords": [ "vscode", "strudel", "tidal", "music", "livecoding", "algorave" ],
   "activationEvents": [ "workspaceContains:**/*.std" ],
   "contributes": {
-    "configurationDefaults": {
-      "files.associations": {
-        "*.std": "javascript"
-      }
-    },
 		"views": {
 			"explorer": [
 				{
@@ -43,6 +38,11 @@
       }
     ],
     "grammars": [
+      {
+        "language": "strudel",
+        "scopeName": "source.js.strudel",
+        "path": "./syntaxes/strudel.tmLanguage.json"
+      },
       {
         "language": "strudelLogger",
         "scopeName": "text.strudel.log",
