@@ -12,6 +12,7 @@
   "repository": "https://framagit.org/roipoussiere/strudel-vscode",
   "categories": [ "Other" ],
   "keywords": [ "vscode", "strudel", "tidal", "music", "livecoding", "algorave" ],
+  "activationEvents": [ "workspaceContains:**/*.std" ],
   "contributes": {
     "configurationDefaults": {
       "files.associations": {
