@@ -26,6 +26,10 @@ document.getElementById('strudel-connect').addEventListener('click', event => {
 	setPattern(tune);
 	try {
 		start();
+		vscode.postMessage({
+			type: 'status',
+			value: 'started'
+		});
 		event.target.innerText = '✅ Connected';
 	} catch (error) {
 		vscode.postMessage({

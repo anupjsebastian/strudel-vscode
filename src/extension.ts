@@ -43,6 +43,9 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 		webviewView.webview.onDidReceiveMessage(data => {
 			switch (data.type) {
+				case 'status':
+					vscode.commands.executeCommand('setContext', 'strudel.status', data.value);
+					return;
 				case 'warning':
 					vscode.window.showWarningMessage(data.value);
 					return;

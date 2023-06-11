@@ -17,20 +17,32 @@
 				{
 					"type": "webview",
 					"id": "strudel.strudelView",
-					"name": "Strudel View"
+					"name": "Strudel"
 				}
 			]
 		},
     "commands": [
       {
         "command": "strudel.play",
-        "title": "Play Strudel tune"
+        "title": "Play Strudel tune",
+        "icon": "$(debug-start)"
       },
       {
         "command": "strudel.stop",
-        "title": "Stop Strudel tune"
+        "title": "Stop Strudel tune",
+        "icon": "$(debug-stop)"
       }
-    ]
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "strudel.play",
+          "group": "navigation@0",
+          "title": "Play Strudel tune",
+          "when": "strudel.status == started"
+        }
+      ]
+  }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
