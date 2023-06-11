@@ -50,6 +50,26 @@
         "icon": "$(debug-stop)"
       }
     ],
+    "keybindings": [
+      {
+        "command": "strudel.play",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "resourceExtname == .std && strudel.status != playing"
+      },
+      {
+        "command": "strudel.update",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "resourceExtname == .std && strudel.status == playing"
+      },
+      {
+        "command": "strudel.stop",
+        "key": "ctrl+.",
+        "mac": "cmd+.",
+        "when": "strudel.status == playing"
+      }
+    ],
     "menus": {
       "editor/title": [
         {
