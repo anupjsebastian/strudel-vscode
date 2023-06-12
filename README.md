@@ -2,6 +2,8 @@
 
 A VSCode/VSCodium extension to write and run [Strudel](https://strudel.tidalcycles.org/) tunes for live coding.
 
+![](./images/full_screenshot.png)
+
 ## Installation
 
 ### Via VSCode IDE
