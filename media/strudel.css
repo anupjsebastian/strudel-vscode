@@ -1,13 +1,13 @@
 button {
     /* mimick VSCode buttons style */
-    color: #ffffff;
-    background-color: #0078d4;
+    color: var(--vscode-button-foreground);
+    background-color: var(--vscode-button-background);
     text-align: center;
     cursor: pointer;
     width: 100%;
     line-height: 1.75em;
     border-style: solid;
-    border-color: #ffffff12;
+    border-color: var(--vscode-button-border);
     border-radius: 2px;
     border-width: 1px;
     margin-top: 0.8em;
@@ -15,10 +15,10 @@ button {
 }
 
 button:hover {
-    background-color: #0078d4e6;
+    background-color: var(--vscode-button-hoverBackground);
 }
 
 button:disabled {
     cursor: default;
-    background-color: #0078d4;
+    background-color: var(--vscode-button-background);
 }
