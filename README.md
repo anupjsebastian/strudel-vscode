@@ -56,3 +56,7 @@ npm install
 If you edit `strudel/strudel.js`, you must then build `strudel.min.js`:
 
     npm run build
+
+then you can test the extension by hitting `F5`, or generate the `.vsix` file:
+
+    npm run pack
