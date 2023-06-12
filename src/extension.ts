@@ -99,15 +99,17 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 	public updateStatus(status: string) {
 		vscode.commands.executeCommand('setContext', 'strudel.status', status);
+		const prefix = Array.from('🎵🎶')[Math.floor(Math.random() * 2)];
+
 		switch (status) {
 			case 'disconnected':
-				strudelStatusBar.text = '🎵 Audio disconnected';
+				strudelStatusBar.text = `${ prefix } Audio disconnected`;
 				break;
 			case 'started':
-				strudelStatusBar.text = '🎵 Stopped';
+				strudelStatusBar.text = `${ prefix } Stopped`;
 				break;
 			case 'playing':
-				strudelStatusBar.text = `🎵 Playing ${ this.getActiveFileName() }`;
+				strudelStatusBar.text = `${ prefix } Playing ${ this.getActiveFileName() }`;
 				break;
 			default:
 				vscode.window.showErrorMessage('Unknow status');
