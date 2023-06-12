@@ -28,7 +28,7 @@
     "algorave"
   ],
   "activationEvents": [
-    "workspaceContains:**/*.std"
+    "onLanguage:strudel"
   ],
   "contributes": {
     "views": {
@@ -44,11 +44,11 @@
       {
         "id": "strudel",
         "extensions": [
-          ".std"
+          ".str",
+          ".strudel"
         ],
         "aliases": [
-          "Strudel",
-          "std"
+          "Strudel"
         ],
         "icon": {
           "dark": "assets/strudel_icon_32.png",
@@ -93,7 +93,7 @@
         "command": "strudel.play",
         "key": "ctrl+enter",
         "mac": "cmd+enter",
-        "when": "resourceExtname == .std"
+        "when": "resourceLangId == strudel"
       },
       {
         "command": "strudel.stop",
@@ -107,12 +107,12 @@
         {
           "command": "strudel.play",
           "group": "navigation@1",
-          "when": "resourceExtname == .std && strudel.status == stopped"
+          "when": "resourceLangId == strudel && strudel.status == stopped"
         },
         {
           "command": "strudel.update",
           "group": "navigation@0",
-          "when": "resourceExtname == .std && strudel.status == playing"
+          "when": "resourceLangId == strudel && strudel.status == playing"
         },
         {
           "command": "strudel.stop",
