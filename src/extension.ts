@@ -1,8 +1,6 @@
 import * as vscode from 'vscode';
 import StrudelViewProvider from './strudel_view_provider';
 
-const STRUDEL_FILES_EXT = 'std';
-
 export type Log = (message: string) => void;
 export type SetStatus = (status: Status) => void;
 
@@ -28,12 +26,12 @@ export function activate(context: vscode.ExtensionContext): void {
 	);
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.play', () => {
-		provider.updateTune(getCode());
+		provider.updateTune(getCurrentFileContent() || ' ');
 		provider.playTune();
 	}));
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.update', () => {
-		provider.updateTune(getCode());
+		provider.updateTune(getCurrentFileContent() || ' ');
 	}));
 
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.stop', () => {
@@ -69,25 +67,27 @@ function setStatus(status: Status) {
 			strudelStatusBar.text = `${ prefix } Stopped`;
 			break;
 		case Status.playing:
-			strudelStatusBar.text = `${ prefix } Playing ${ getActiveFileName() }`;
+			strudelStatusBar.text = `${ prefix } Playing ${ getCurrentFileName() || 'unknown tune' }`;
 			break;
 		default:
 			console.error(`Unknow status ${ status }`);
 	}
 }
 
-function getActiveFileName(): string {
-	const editor = vscode.window.activeTextEditor;
-	if (editor) {
-		return editor.document.fileName.split('/').pop() || '';
+function getCurrentDocument(): vscode.TextDocument | undefined {
+	const activeDocument = vscode.window.activeTextEditor?.document;
+	if (activeDocument?.uri.scheme === 'file') {
+		return activeDocument;
+	} else {
+		return vscode.window.visibleTextEditors
+			.filter(vte => vte.document.uri.scheme === 'file')[0].document;
 	}
-	return '';
 }
 
-function getCode(): string {
-	const editor = vscode.window.activeTextEditor;
-	if (editor && editor.document.fileName.split('.').pop() === STRUDEL_FILES_EXT) {
-		return editor.document.getText();
-	}
-	return '';
+function getCurrentFileName(): string | undefined {
+	return getCurrentDocument()?.fileName.split('/').pop();
+}
+
+function getCurrentFileContent(): string | undefined {
+	return getCurrentDocument()?.getText();
 }
