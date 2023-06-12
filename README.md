@@ -4,7 +4,19 @@ A VSCode/VSCodium extension to write and run [Strudel](https://strudel.tidalcycl
 
 ## Installation
 
-TBC
+### Via VSCode IDE
+
+Search for `strudel` in the extensions tab and click `install`.
+
+Alternatively you can open the command palette (`ctrl+shift+p`) and type `ext install roipoussiere.strudel-vscode`.
+
+### Via `.vsix` file
+
+Open the command palette type `vsix` and select *Extension: Install from VSIX*.
+
+The vsix file can be either:
+- dowloaded from the [extension page](https://marketplace.visualstudio.com/items?itemName=roipoussiere.strudel-vscode) in the VSCode marketplace (`Download extension` in the side bar);
+- built from sources (see [code section](#code) below).
 
 ## Usage
 
