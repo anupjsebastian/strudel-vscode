@@ -34,22 +34,6 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		});
 	}
 
-	private handleMessage(msgType: MessageType, msgValue: string): void {
-		switch (msgType) {
-			case MessageType.status:
-				this.setStatus((<any>Status)[msgValue]);
-				return;
-			case MessageType.warning:
-				vscode.window.showWarningMessage(msgValue);
-				return;
-			case MessageType.error:
-				vscode.window.showErrorMessage(msgValue);
-				return;
-			case MessageType.log:
-				this.log(msgValue.replace(/^%c/, ''));
-		}
-	}
-
 	public updateTune(data: string): void {
 		if (this._view) {
 			this._view.webview.postMessage({ command: 'update', data });
@@ -69,6 +53,22 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		}
 	}
 
+	private handleMessage(msgType: MessageType, msgValue: string): void {
+		switch (msgType) {
+			case MessageType.status:
+				this.setStatus((<any>Status)[msgValue]);
+				return;
+			case MessageType.warning:
+				vscode.window.showWarningMessage(msgValue);
+				return;
+			case MessageType.error:
+				vscode.window.showErrorMessage(msgValue);
+				return;
+			case MessageType.log:
+				this.log(msgValue.replace(/^%c/, ''));
+		}
+	}
+
 	private getWebviewHtml(webview: vscode.Webview): string {
 		const scriptPathOnDisk = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.min.js');
 		const scriptUri = webview.asWebviewUri(scriptPathOnDisk);
@@ -82,7 +82,10 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		<link href="${styleUri}" rel="stylesheet">
 	</head>
 	<body>
-		<button id="strudel-connect">🔌 Connect audio</button>
+		<main>
+			<button class="center" id="strudel-connect">🔌 Connect audio</button>
+			<p class="center" id="strudel-info" style="display: none"></p>
+		</main>
 		<script type="module" src="${scriptUri}"></script>
 	</body>
 </html>

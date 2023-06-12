@@ -10,6 +10,9 @@ import { transpiler } from '@strudel.cycles/transpiler';
 const vscode = acquireVsCodeApi();
 const ctx = getAudioContext();
 
+const domConnectBtn = document.getElementById('strudel-connect');
+const domInfoText = document.getElementById('strudel-info');
+
 console.defaultLog = console.log.bind(console);
 console.logs = [];
 
@@ -61,6 +64,8 @@ function play() {
 				type: 'status',
 				value: 'playing'
 			});
+			domInfoText.style.display = 'none';
+			showPianoRoll(true);
 			return true;
 		} catch (error) {
 			vscode.postMessage({
@@ -80,6 +85,7 @@ function play() {
 function stop() {
 	try {
 		repl.stop();
+		showPianoRoll(false);
 		vscode.postMessage({
 			type: 'status',
 			value: 'stopped'
@@ -94,10 +100,18 @@ function stop() {
 	return false;
 }
 
-document.getElementById('strudel-connect').addEventListener('click', event => {
+function showPianoRoll(shouldShow) {
+	const domPianoroll = document.getElementById('test-canvas');
+	if (domPianoroll) {
+		domPianoroll.style.display = shouldShow ? 'block' : 'none';
+	}
+}
+
+domConnectBtn.addEventListener('click', event => {
 	if ( connect(event.target) ) {
-		event.target.innerText = '✅ Audio connected';
-		event.target.disabled = true;
+		event.target.style.display = 'none';
+		domInfoText.style.display = 'block';
+		domInfoText.innerText = '✅ Audio Connected';
 	}
 });
 
