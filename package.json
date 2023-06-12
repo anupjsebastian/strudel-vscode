@@ -1,6 +1,7 @@
 {
   "name": "strudel-vscode",
   "version": "0.1.0",
+  "publisher": "roipoussiere",
   "engines": {
     "vscode": "^1.69.0"
   },
@@ -137,7 +138,8 @@
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src --ext ts",
     "build": "vite build && rm media/strudel.html",
-    "pack": "vsce package --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/ && mv ./*.vsix ./dist"
+    "pack": "vsce package --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/ && mv ./*.vsix ./dist",
+    "publish": "vsce publish --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/"
   },
   "devDependencies": {
     "@strudel.cycles/core": "^0.8.1",
