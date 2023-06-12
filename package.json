@@ -78,6 +78,11 @@
         "icon": "$(debug-start)"
       },
       {
+        "command": "strudel.play_selection",
+        "title": "Play selection",
+        "icon": "$(debug-alt)"
+      },
+      {
         "command": "strudel.update",
         "title": "Update tune",
         "icon": "$(debug-restart)"
@@ -96,6 +101,12 @@
         "when": "resourceLangId == strudel"
       },
       {
+        "command": "strudel.play_selection",
+        "key": "ctrl+shift+enter",
+        "mac": "cmd+shift+enter",
+        "when": "resourceLangId == strudel"
+      },
+      {
         "command": "strudel.stop",
         "key": "ctrl+.",
         "mac": "cmd+.",
@@ -107,7 +118,7 @@
         {
           "command": "strudel.play",
           "group": "navigation@1",
-          "when": "resourceLangId == strudel && strudel.status == stopped"
+          "when": "resourceLangId == strudel && (strudel.status == connected || strudel.status == stopped)"
         },
         {
           "command": "strudel.update",
@@ -118,6 +129,13 @@
           "command": "strudel.stop",
           "group": "navigation@1",
           "when": "strudel.status == playing"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "strudel.play_selection",
+          "group": "navigation",
+          "when": "resourceLangId == strudel && strudel.status != disconnected && editorHasSelection"
         }
       ]
     }

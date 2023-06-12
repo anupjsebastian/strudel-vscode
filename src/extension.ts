@@ -31,6 +31,12 @@ export function activate(context: vscode.ExtensionContext): void {
 		provider.playTune();
 	}));
 
+	context.subscriptions.push(vscode.commands.registerCommand('strudel.play_selection', () => {
+		const selection = getSelection() || ' ';
+		provider.updateTune(selection);
+		provider.playTune();
+	}));
+
 	context.subscriptions.push(vscode.commands.registerCommand('strudel.update', () => {
 		provider.updateTune(getCurrentFileContent() || ' ');
 	}));
@@ -85,6 +91,11 @@ function getCurrentDocument(): vscode.TextDocument | undefined {
 		return vscode.window.visibleTextEditors
 			.filter(vte => vte.document.uri.scheme === 'file')[0].document;
 	}
+}
+
+function getSelection(): string | undefined {
+	const editor = vscode.window.activeTextEditor;
+	return editor?.document.getText(editor.selection);
 }
 
 function getCurrentFileName(): string | undefined {
