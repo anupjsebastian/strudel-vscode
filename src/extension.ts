@@ -8,7 +8,7 @@ export type SetStatus = (status: Status) => void;
 
 export enum Status {
 	disconnected,
-	started,
+	stopped,
 	playing,
 }
 
@@ -65,7 +65,7 @@ function setStatus(status: Status) {
 		case Status.disconnected:
 			strudelStatusBar.text = `${ prefix } Audio disconnected`;
 			break;
-		case Status.started:
+		case Status.stopped:
 			strudelStatusBar.text = `${ prefix } Stopped`;
 			break;
 		case Status.playing:

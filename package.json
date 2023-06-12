@@ -73,18 +73,18 @@
     ],
     "commands": [
       {
-        "command": "strudel.update",
-        "title": "Update Strudel tune",
-        "icon": "$(debug-restart)"
-      },
-      {
         "command": "strudel.play",
-        "title": "Play Strudel tune",
+        "title": "Play tune",
         "icon": "$(debug-start)"
       },
       {
+        "command": "strudel.update",
+        "title": "Update tune",
+        "icon": "$(debug-restart)"
+      },
+      {
         "command": "strudel.stop",
-        "title": "Stop Strudel tune",
+        "title": "Stop tune",
         "icon": "$(debug-stop)"
       }
     ],
@@ -93,13 +93,7 @@
         "command": "strudel.play",
         "key": "ctrl+enter",
         "mac": "cmd+enter",
-        "when": "resourceExtname == .std && strudel.status != playing"
-      },
-      {
-        "command": "strudel.update",
-        "key": "ctrl+enter",
-        "mac": "cmd+enter",
-        "when": "resourceExtname == .std && strudel.status == playing"
+        "when": "resourceExtname == .std"
       },
       {
         "command": "strudel.stop",
@@ -113,19 +107,16 @@
         {
           "command": "strudel.play",
           "group": "navigation@1",
-          "title": "Play Strudel tune",
-          "when": "resourceExtname == .std && strudel.status == started"
+          "when": "resourceExtname == .std && strudel.status == stopped"
         },
         {
           "command": "strudel.update",
           "group": "navigation@0",
-          "title": "Update Strudel tune",
           "when": "resourceExtname == .std && strudel.status == playing"
         },
         {
           "command": "strudel.stop",
           "group": "navigation@1",
-          "title": "Stop Strudel tune",
           "when": "strudel.status == playing"
         }
       ]

@@ -40,7 +40,7 @@ function connect() {
 		repl.start();
 		vscode.postMessage({
 			type: 'status',
-			value: 'started'
+			value: 'stopped'
 		});
 		return true;
 	} catch (error) {
@@ -83,7 +83,7 @@ function stop() {
 		repl.stop();
 		vscode.postMessage({
 			type: 'status',
-			value: 'started'
+			value: 'stopped'
 		});
 		return true;
 	} catch (error) {
