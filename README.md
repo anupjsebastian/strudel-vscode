@@ -50,6 +50,9 @@ You can also look at the Output panel for the Strudel console:
 ```
 git clone https://framagit.org/roipoussiere/strudel-vscode
 cd strudel-vscode
-pnpm install
-pnpm run build
+npm install
 ```
+
+If you edit `strudel/strudel.js`, you must then build `strudel.min.js`:
+
+    npm run build
