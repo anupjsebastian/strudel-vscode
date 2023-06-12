@@ -6,6 +6,7 @@ export type SetStatus = (status: Status) => void;
 
 export enum Status {
 	disconnected,
+	connected,
 	stopped,
 	playing,
 }
@@ -57,17 +58,19 @@ function log(message: string) {
 
 function setStatus(status: Status) {
 	vscode.commands.executeCommand('setContext', 'strudel.status', Status[status]);
-	const prefix = Array.from('🎵🎶')[Math.floor(Math.random() * 2)];
 
 	switch (status) {
 		case Status.disconnected:
-			strudelStatusBar.text = `${ prefix } Audio disconnected`;
+			strudelStatusBar.text = `$(debug-disconnect) Audio disconnected`;
+			break;
+		case Status.connected:
+			strudelStatusBar.text = `$(pass) Audio connected`;
 			break;
 		case Status.stopped:
-			strudelStatusBar.text = `${ prefix } Stopped`;
+			strudelStatusBar.text = `$(mute) Stopped`;
 			break;
 		case Status.playing:
-			strudelStatusBar.text = `${ prefix } Playing ${ getCurrentFileName() || 'unknown tune' }`;
+			strudelStatusBar.text = `$(unmute) Playing ${ getCurrentFileName() || 'unknown tune' }`;
 			break;
 		default:
 			console.error(`Unknow status ${ status }`);

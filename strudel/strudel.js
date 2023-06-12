@@ -40,7 +40,7 @@ function connect() {
 		repl.start();
 		vscode.postMessage({
 			type: 'status',
-			value: 'stopped'
+			value: 'connected'
 		});
 		return true;
 	} catch (error) {
@@ -54,7 +54,6 @@ function connect() {
 
 function play() {
 	if (getAudioContext().state === 'running') {
-		console.log('eval', tune);
 		try {
 			repl.evaluate(tune);
 			repl.start();
