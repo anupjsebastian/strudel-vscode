@@ -1,8 +1,16 @@
 import * as vscode from 'vscode';
 
 const STRUDEL_FILES_EXT = 'std';
+
 let strudelStatusBar: vscode.StatusBarItem;
 let logger: vscode.OutputChannel;
+
+enum MessageType {
+	status,
+	warning,
+	error,
+	log,
+}
 
 export function activate(context: vscode.ExtensionContext): void {
 
@@ -37,7 +45,6 @@ export function activate(context: vscode.ExtensionContext): void {
 class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 	public static readonly viewType = 'strudel.strudelView';
-
 	private _view?: vscode.WebviewView;
 
 	constructor(private readonly _extensionUri: vscode.Uri) { }
@@ -51,22 +58,25 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 		};
 
 		webviewView.webview.html = this.getWebviewHtml(webviewView.webview);
-
-		webviewView.webview.onDidReceiveMessage(data => {
-			switch (data.type) {
-				case 'status':
-					this.updateStatus(data.value);
-					return;
-				case 'warning':
-					vscode.window.showWarningMessage(data.value);
-					return;
-				case 'error':
-					vscode.window.showErrorMessage(data.value);
-					return;
-				case 'log':
-					logger.appendLine(data.value.replace(/^%c/, ''));
-				}
+		webviewView.webview.onDidReceiveMessage(msg => {
+			this.handleMessage((<any>MessageType)[msg.type], msg.value);
 		});
+	}
+
+	private handleMessage(msgType: MessageType, msgValue: string): void {
+		switch (msgType) {
+			case MessageType.status:
+				this.updateStatus(msgValue);
+				return;
+			case MessageType.warning:
+				vscode.window.showWarningMessage(msgValue);
+				return;
+			case MessageType.error:
+				vscode.window.showErrorMessage(msgValue);
+				return;
+			case MessageType.log:
+				logger.appendLine(msgValue.replace(/^%c/, ''));
+		}
 	}
 
 	public updateTune(): void {
