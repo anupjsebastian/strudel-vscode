@@ -5,8 +5,8 @@
   "engines": {
     "vscode": "^1.69.0"
   },
-  "license": "MIT",
-  "displayName": "Strudel VSCode",
+  "license": "AGPL-3.0-or-later",
+  "displayName": "Strudel",
   "description": "VSCode extension to write and play Strudel tunes",
   "icon": "assets/strudel_icon_128.png",
   "main": "./out/extension.js",
