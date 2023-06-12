@@ -17,3 +17,8 @@ button {
 button:hover {
     background-color: #0078d4e6;
 }
+
+button:disabled {
+    cursor: default;
+    background-color: #0078d4;
+}

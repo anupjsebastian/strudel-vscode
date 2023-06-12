@@ -98,6 +98,7 @@ function stop() {
 document.getElementById('strudel-connect').addEventListener('click', event => {
 	if ( connect(event.target) ) {
 		event.target.innerText = '✅ Audio connected';
+		event.target.disabled = true;
 	}
 });
 
