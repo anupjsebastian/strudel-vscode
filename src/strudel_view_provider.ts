@@ -58,6 +58,7 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 	public playTune(): void {
 		if (this._view) {
+            this._view.show();
 			this._view.webview.postMessage({ command: 'play' });
 		}
 	}
