@@ -14,6 +14,9 @@ const domInfoText = document.getElementById('strudel-info');
 console.defaultLog = console.log.bind(console);
 console.logs = [];
 
+webaudio.initAudioOnFirstClick();
+core.evalScope(core.controls, core, mini, webaudio, tonal);
+
 console.log = function() {
     console.defaultLog.apply(console, arguments);
     console.logs.push(Array.from(arguments));
@@ -23,15 +26,25 @@ console.log = function() {
 	});
 };
 
-webaudio.registerSynthSounds();
-registerSoundfonts();
-webaudio.samples(
-	'https://strudel.tidalcycles.org/tidal-drum-machines.json',
-	'github:ritchse/tidal-drum-machines/main/machines/'
-);
-webaudio.initAudioOnFirstClick();
+export async function prebake() {
+	await Promise.all([
+		webaudio.registerSynthSounds(),
+		registerSoundfonts(),
 
-core.evalScope(core.controls, core, mini, webaudio, tonal);
+		webaudio.samples('https://strudel.tidalcycles.org/piano.json',
+			'https://strudel.tidalcycles.org/piano/',
+			{ prebake: true }),
+		webaudio.samples('https://strudel.tidalcycles.org/vcsl.json',
+			'github:sgossner/VCSL/master/',
+			{ prebake: true }),
+		webaudio.samples('https://strudel.tidalcycles.org/tidal-drum-machines.json',
+			'github:ritchse/tidal-drum-machines/main/machines/',
+			{ prebake: true, tag: 'drum-machines' }),
+		webaudio.samples('https://strudel.tidalcycles.org/EmuSP12.json',
+			'https://strudel.tidalcycles.org/EmuSP12/',
+			{ prebake: true, tag: 'drum-machines' })
+	]);
+}
 
 // return: {scheduler, evaluate, start, stop, pause, setCps, setPattern}
 const repl = core.repl({
@@ -40,10 +53,17 @@ const repl = core.repl({
 	transpiler
 });
 
-let tune = '';
+const initSound = async () => {
+	webaudio.resetLoadedSounds();
+	repl.scheduler.setCps(1);
+	await prebake();
+};
+
+let tune = ' ';
 
 function connect() {
 	try {
+		initSound();
 		repl.setPattern(' ');
 		repl.start();
 		vscode.postMessage({
