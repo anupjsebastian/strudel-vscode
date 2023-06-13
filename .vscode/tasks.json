@@ -5,11 +5,14 @@
 	"tasks": [
 		{
 			"type": "npm",
-			"script": "watch",
+			"script": "prelaunch",
 			"problemMatcher": "$tsc-watch",
 			"isBackground": true,
 			"presentation": {
-				"reveal": "never"
+				"reveal": "always",
+				"revealProblems": "onProblem",
+				"clear": true,
+				"showReuseMessage": false
 			},
 			"group": {
 				"kind": "build",

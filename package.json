@@ -144,6 +144,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "prelaunch": "npm run build-webview && npm run watch",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src --ext ts",
     "build-webview": "esbuild ./src/strudel.js --bundle --outfile=media/strudel.js --target=es2020",
