@@ -1,6 +1,6 @@
 {
-  "name": "strudel-vscode",
-  "version": "0.1.0",
+  "name": "tidal-strudel",
+  "version": "0.2.0",
   "publisher": "roipoussiere",
   "engines": {
     "vscode": "^1.69.0"
@@ -141,7 +141,11 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/main.js --external:vscode --format=cjs --platform=node --target=es2020",
+    "esbuild": "npm run esbuild-base -- --sourcemap",
+    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+    "test-compile": "tsc -p ./",
+    "vscode:prepublish": "npm run esbuild-base -- --minify",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "prelaunch": "npm run build-webview && npm run watch",
