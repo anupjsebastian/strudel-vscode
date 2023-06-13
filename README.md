@@ -74,3 +74,32 @@ If you edit `strudel/strudel.js`, you must then build `strudel.min.js`:
 then you can test the extension by hitting `F5`, or generate the `.vsix` file:
 
     npm run pack
+
+## Authorship
+
+### Extension source code
+
+- credits: Nathanaël Jourdane and contributors
+- license: [AGPL-3.0](./LICENSE)
+- source: https://framagit.org/roipoussiere/strudel-vscode
+
+### Strudel engine
+
+- credits: Strudel contributors
+- license: [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.txt)
+- source: https://github.com/tidalcycles/strudel
+
+### Pre-loaded sounds
+
+- piano:
+  - credits: Alexander Holm
+  - license: [CC-by](http://creativecommons.org/licenses/by/3.0)
+  - source: https://archive.org/details/SalamanderGrandPianoV3
+- VCSL:
+  - credits: Versilian Studios LLC
+  - license: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+  - source: https://github.com/sgossner/VCSL
+- Tidal drum machines:
+  - source: https://github.com/ritchse/tidal-drum-machines
+- EmuSP12:
+  - source: https://github.com/tidalcycles/Dirt-Samples
