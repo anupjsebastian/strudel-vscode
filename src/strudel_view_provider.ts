@@ -70,7 +70,7 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 	}
 
 	private getWebviewHtml(webview: vscode.Webview): string {
-		const scriptPathOnDisk = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.min.js');
+		const scriptPathOnDisk = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.js');
 		const scriptUri = webview.asWebviewUri(scriptPathOnDisk);
 
 		const stylePathMainPath = vscode.Uri.joinPath(this._extensionUri, 'media', 'strudel.css');
