@@ -2,13 +2,11 @@ import * as core from '@strudel.cycles/core';
 import * as mini from '@strudel.cycles/mini';
 import * as webaudio from '@strudel.cycles/webaudio';
 import * as tonal from '@strudel.cycles/tonal';
-
-import { controls, repl as _repl, evalScope } from '@strudel.cycles/core';
-import { getAudioContext, webaudioOutput, initAudioOnFirstClick } from '@strudel.cycles/webaudio';
+import { registerSoundfonts } from '@strudel.cycles/soundfonts';
 import { transpiler } from '@strudel.cycles/transpiler';
 
 const vscode = acquireVsCodeApi();
-const ctx = getAudioContext();
+const ctx = webaudio.getAudioContext();
 
 const domConnectBtn = document.getElementById('strudel-connect');
 const domInfoText = document.getElementById('strudel-info');
@@ -25,12 +23,19 @@ console.log = function() {
 	});
 };
 
-initAudioOnFirstClick();
-evalScope(controls, core, mini, webaudio, tonal);
+webaudio.registerSynthSounds();
+registerSoundfonts();
+webaudio.samples(
+	'https://strudel.tidalcycles.org/tidal-drum-machines.json',
+	'github:ritchse/tidal-drum-machines/main/machines/'
+);
+webaudio.initAudioOnFirstClick();
+
+core.evalScope(core.controls, core, mini, webaudio, tonal);
 
 // return: {scheduler, evaluate, start, stop, pause, setCps, setPattern}
-const repl = _repl({
-	defaultOutput: webaudioOutput,
+const repl = core.repl({
+	defaultOutput: webaudio.webaudioOutput,
 	getTime: () => ctx.currentTime,
 	transpiler
 });
@@ -56,7 +61,7 @@ function connect() {
 }
 
 function play() {
-	if (getAudioContext().state === 'running') {
+	if (webaudio.getAudioContext().state === 'running') {
 		try {
 			repl.evaluate(tune);
 			repl.start();
