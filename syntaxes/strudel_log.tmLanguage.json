@@ -11,5 +11,8 @@
     }, {
         "match": "^\\[sampler\\].*$",
         "name": "markup.deleted"
+    }, {
+        "match": "^\\[webaudio\\].*$",
+        "name": "string"
     }]
 }
