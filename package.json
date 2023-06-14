@@ -13,7 +13,7 @@
     "theme": "dark",
     "color": "#222222"
   },
-  "main": "./dist/extension.js",
+  "browser": "./dist/extension.js",
   "homepage": "https://strudel.tidalcycles.org",
   "bugs": "https://framagit.org/roipoussiere/strudel-vscode/-/issues",
   "sponsor": {
