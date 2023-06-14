@@ -1,23 +1,23 @@
 import * as vscode from 'vscode';
-import { Log, UpdateStatus, Status } from './extension';
 
-enum MessageType {
-	status,
-	warning,
-	error,
-	log,
-}
+export type OnEvent = ((message: string) => void);
 
-class StrudelViewProvider implements vscode.WebviewViewProvider {
+class StrudelView implements vscode.WebviewViewProvider {
 
 	public static readonly viewType = 'strudel.strudelView';
-	private _view?: vscode.WebviewView;
-    private log: Log;
-    private updateStatus: UpdateStatus;
 
-	constructor(private readonly _extensionUri: vscode.Uri, log: Log, updateStatus: UpdateStatus) {
-        this.log = log;
-        this.updateStatus = updateStatus;
+	public onReceiveStatus: OnEvent;
+    public onReceiveWarning: OnEvent;
+    public onReceiveError: OnEvent;
+    public onReceiveLog: OnEvent;
+
+	private _view?: vscode.WebviewView;
+
+	constructor(private readonly _extensionUri: vscode.Uri) {
+		this.onReceiveStatus = () => { throw new Error('Not implemented'); };
+		this.onReceiveWarning = () => { throw new Error('Not implemented'); };
+		this.onReceiveError = () => { throw new Error('Not implemented'); };
+		this.onReceiveLog = () => { throw new Error('Not implemented'); };		
     }
 
 	public resolveWebviewView(webviewView: vscode.WebviewView): void {
@@ -30,7 +30,22 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 
 		webviewView.webview.html = this.getWebviewHtml(webviewView.webview);
 		webviewView.webview.onDidReceiveMessage(msg => {
-			this.handleMessage((<any>MessageType)[msg.type], msg.value);
+			switch (msg.type) {
+				case 'status':
+					this.onReceiveStatus(msg.value);
+					return;
+				case 'warning':
+					this.onReceiveWarning(msg.value);
+					return;
+				case 'error':
+					this.onReceiveError(msg.value);
+					return;
+				case 'log':
+					this.onReceiveLog(msg.value);
+					return;
+				default:
+					throw new Error(`Received unknown message type: ${ msg.type }`);
+			}
 		});
 	}
 
@@ -50,22 +65,6 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 	public stopTune(): void {
 		if (this._view) {
 			this._view.webview.postMessage({ command: 'stop' });
-		}
-	}
-
-	private handleMessage(msgType: MessageType, msgValue: string): void {
-		switch (msgType) {
-			case MessageType.status:
-				this.updateStatus((<any>Status)[msgValue], true);
-				return;
-			case MessageType.warning:
-				vscode.window.showWarningMessage(msgValue);
-				return;
-			case MessageType.error:
-				vscode.window.showErrorMessage(msgValue);
-				return;
-			case MessageType.log:
-				this.log(msgValue.replace(/^%c/, ''));
 		}
 	}
 
@@ -93,4 +92,4 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 	}
 }
 
-export default StrudelViewProvider;
+export default StrudelView;
