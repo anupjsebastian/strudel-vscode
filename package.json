@@ -153,7 +153,7 @@
     "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=./dist/extension.js --external:vscode --format=cjs --target=es2020",
     "build": "npm run esbuild-base -- --sourcemap",
     "watch": "npm run esbuild-base -- --sourcemap --watch",
-    "build-webview": "esbuild ./src/strudel.js --bundle --outfile=./media/strudel.js --target=es2020",
+    "build-webview": "esbuild ./static/strudel.js --bundle --outfile=dist/strudel.js --target=es2020",
     "prelaunch": "npm run build-webview && npm run build",
     "lint": "eslint src --ext ts",
     "prepack": "npm run esbuild-base -- --minify && echo 'included files:' && vsce ls",
