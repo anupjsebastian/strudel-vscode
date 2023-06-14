@@ -24,11 +24,12 @@ class Strudel {
 
 	public init() {
 		this.logger.show();
+		this.updateStatus();
 		this.strudelStatusBar.show();
-		this.updateStatus(Status.disconnected);
 
 		this.strudelView.onReceiveStatus = message => {
-			this.updateStatus((<any>Status)[message]);
+			this.status = (<any>Status)[message];
+			this.updateStatus();
 			if (this.status === Status.disconnected) {
 				this.showConnectionWarning();
 			}
@@ -80,8 +81,7 @@ class Strudel {
 		this.strudelView.stopTune();
 	}
 	
-	public updateStatus(_status: Status) {
-		this.status = _status;
+	public updateStatus() {
 		vscode.commands.executeCommand('setContext', 'strudel.status', Status[this.status]);
 	
 		switch (this.status) {
