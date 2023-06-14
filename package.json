@@ -13,7 +13,7 @@
     "theme": "dark",
     "color": "#222222"
   },
-  "main": "./out/extension.js",
+  "main": "./dist/extension.js",
   "homepage": "https://strudel.tidalcycles.org",
   "bugs": "https://framagit.org/roipoussiere/strudel-vscode/-/issues",
   "sponsor": {
@@ -149,19 +149,16 @@
     }
   },
   "scripts": {
-    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/main.js --external:vscode --format=cjs --platform=node --target=es2020",
-    "esbuild": "npm run esbuild-base -- --sourcemap",
-    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
-    "test-compile": "tsc -p ./",
-    "vscode:prepublish": "npm run esbuild-base -- --minify",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "prelaunch": "npm run build-webview && npm run watch",
-    "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src --ext ts",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --target=es2020",
+    "build": "npm run esbuild-base -- --sourcemap",
+    "watch": "npm run esbuild-base -- --sourcemap --watch",
     "build-webview": "esbuild ./src/strudel.js --bundle --outfile=media/strudel.js --target=es2020",
-    "pack": "vsce package --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/ && mv ./*.vsix ./dist",
-    "publish": "vsce publish --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/"
+    "prelaunch": "npm run build-webview && npm run watch",
+    "lint": "eslint src --ext ts",
+    "prepack": "npm run esbuild-base -- --minify && echo 'included files:' && vsce ls",
+    "vsce-base": "vsce package --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/",
+    "pack": "npm run vsce-base && mv ./*.vsix ./dist/vsix"
   },
   "devDependencies": {
     "@strudel.cycles/core": "^0.8.1",
