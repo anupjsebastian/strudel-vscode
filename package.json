@@ -99,6 +99,10 @@
         "command": "strudel.stop",
         "title": "Stop tune",
         "icon": "$(debug-stop)"
+      },
+      {
+        "command": "strudel.load_examples",
+        "title": "Load example..."
       }
     ],
     "keybindings": [
@@ -144,16 +148,20 @@
           "command": "strudel.play_selection",
           "group": "navigation",
           "when": "resourceLangId == strudel && strudel.status != disconnected && editorHasSelection"
+        },
+        {
+          "command": "strudel.load_examples",
+          "group": "navigation"
         }
       ]
     }
   },
   "scripts": {
     "compile": "tsc -p ./",
-    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=./dist/extension.js --external:vscode --format=cjs --target=es2020",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=./dist/extension.js --external:vscode --format=cjs --target=es2021",
     "build": "npm run esbuild-base -- --sourcemap",
     "watch": "npm run esbuild-base -- --sourcemap --watch",
-    "build-webview": "esbuild ./static/strudel.js --bundle --outfile=dist/strudel.js --target=es2020",
+    "build-webview": "esbuild ./static/strudel.js --bundle --outfile=dist/strudel.js --target=es2021",
     "prelaunch": "npm run build-webview && npm run build",
     "lint": "eslint src --ext ts",
     "prepack": "npm run esbuild-base -- --minify && echo 'included files:' && vsce ls",

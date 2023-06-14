@@ -5,7 +5,7 @@ import StrudelView from './strudel_view';
 
 export function activate(context: vscode.ExtensionContext): void {
 	const strudelView = new StrudelView(context.extensionUri);
-	const strudel = new Strudel(strudelView);
+	const strudel = new Strudel(strudelView, context.extensionUri);
 	strudel.init();
 
 	context.subscriptions.push(strudel.strudelStatusBar);
@@ -24,4 +24,8 @@ export function activate(context: vscode.ExtensionContext): void {
 
 	context.subscriptions.push(vscode.commands.registerCommand(
 		'strudel.stop', () => strudel.stop()));
+
+	context.subscriptions.push(vscode.commands.registerCommand(
+		'strudel.load_examples', () => strudel.loadExamples()));
+	
 }
