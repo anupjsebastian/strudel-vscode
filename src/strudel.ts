@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import StrudelView from './strudel_view_provider';
+import StrudelView from './strudel_view';
 
 export enum Status {
 	disconnected,

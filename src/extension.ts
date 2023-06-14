@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 import Strudel from './strudel';
-import StrudelView from './strudel_view_provider';
+import StrudelView from './strudel_view';
 
 export function activate(context: vscode.ExtensionContext): void {
 	const strudelView = new StrudelView(context.extensionUri);
