@@ -46,34 +46,17 @@ You can also look at the Output panel for the Strudel console:
 
 ## Features
 
-- attempt to integrate as well as possible with the VSCode IDE;
-- JS and Strudel keywords hightligting;
-- Colorized Strudel console.
+- attempt to integrate as well as possible with the VSCode UI;
+- display piano roll;
+- basic syntax highligting;
+- colorized Strudel console in bottom bar;
+- allow to only play selection.
 
 <!-- ## Extension Settings -->
 
 ## Contributing
 
-### Feedback
-
-- issues and suggestion on [Framagit](https://framagit.org/roipoussiere/strudel-vscode/-/issues) (GitLab instance)
-- say hello to `@roipoussiere` on the Strudel Discord :)
-
-### Code
-
-```
-git clone https://framagit.org/roipoussiere/strudel-vscode
-cd strudel-vscode
-npm install
-```
-
-If you edit `strudel/strudel.js`, you must then build `strudel.min.js`:
-
-    npm run build
-
-then you can test the extension by hitting `F5`, or generate the `.vsix` file:
-
-    npm run pack
+See [CONTRIBUTING.md](contribution guide)
 
 ## Authorship
 
