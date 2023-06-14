@@ -81,30 +81,30 @@ function connect() {
 }
 
 function play() {
-	if (webaudio.getAudioContext().state === 'running') {
-		try {
-			repl.evaluate(tune);
-			repl.start();
-			vscode.postMessage({
-				type: 'status',
-				value: 'playing'
-			});
-			domInfoText.style.display = 'none';
-			showPianoRoll(true);
-			return true;
-		} catch (error) {
-			vscode.postMessage({
-				type: 'error',
-				value: error.message
-			});
-		}
-	} else {
+	if (webaudio.getAudioContext().state !== 'running') {
 		vscode.postMessage({
-			type: 'warning',
-			value: 'Please connect audio in the Strudel panel first (explorer tab).'
+			type: 'status',
+			value: 'disconnected'
+		});
+		return false;
+	}
+
+	try {
+		repl.evaluate(tune);
+		repl.start();
+		domInfoText.style.display = 'none';
+		showPianoRoll(true);
+		vscode.postMessage({
+			type: 'status',
+			value: 'playing'
+		});
+		return true;
+	} catch (error) {
+		vscode.postMessage({
+			type: 'error',
+			value: error.message
 		});
 	}
-	return false;
 }
 
 function stop() {

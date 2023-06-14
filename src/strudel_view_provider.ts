@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { Log, SetStatus, Status } from './extension';
+import { Log, UpdateStatus, Status } from './extension';
 
 enum MessageType {
 	status,
@@ -13,11 +13,11 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 	public static readonly viewType = 'strudel.strudelView';
 	private _view?: vscode.WebviewView;
     private log: Log;
-    private setStatus: SetStatus;
+    private updateStatus: UpdateStatus;
 
-	constructor(private readonly _extensionUri: vscode.Uri, log: Log, setStatus: SetStatus) {
+	constructor(private readonly _extensionUri: vscode.Uri, log: Log, updateStatus: UpdateStatus) {
         this.log = log;
-        this.setStatus = setStatus;
+        this.updateStatus = updateStatus;
     }
 
 	public resolveWebviewView(webviewView: vscode.WebviewView): void {
@@ -56,7 +56,7 @@ class StrudelViewProvider implements vscode.WebviewViewProvider {
 	private handleMessage(msgType: MessageType, msgValue: string): void {
 		switch (msgType) {
 			case MessageType.status:
-				this.setStatus((<any>Status)[msgValue]);
+				this.updateStatus((<any>Status)[msgValue], true);
 				return;
 			case MessageType.warning:
 				vscode.window.showWarningMessage(msgValue);
