@@ -158,7 +158,7 @@
     "lint": "eslint src --ext ts",
     "prepack": "npm run esbuild-base -- --minify && echo 'included files:' && vsce ls",
     "vsce-base": "vsce package --baseImagesUrl https://framagit.org/roipoussiere/strudel-vscode/-/raw/main/",
-    "pack": "npm run vsce-base && mv ./*.vsix ./dist/vsix/"
+    "pack": "npm run vsce-base && mkdir -p ./dist/vsix/ && mv ./*.vsix ./dist/vsix/"
   },
   "devDependencies": {
     "@strudel.cycles/core": "^0.8.1",
