@@ -126,7 +126,7 @@
         {
           "command": "strudel.play",
           "group": "navigation@1",
-          "when": "resourceLangId == strudel && (strudel.status == connected || strudel.status == stopped)"
+          "when": "resourceLangId == strudel && strudel.status != playing"
         },
         {
           "command": "strudel.update",
