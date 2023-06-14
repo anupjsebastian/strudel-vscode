@@ -1,6 +1,6 @@
 {
   "name": "tidal-strudel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "roipoussiere",
   "engines": {
     "vscode": "^1.69.0"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- add context menu entry to load a tune example
+- convert to a web extension
+- several fixes
+- refactoring
+
 ## 0.2 (beta)
 
 - rename *Tidal Strudel* to avoid confusion with other extensions
