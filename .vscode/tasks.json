@@ -6,8 +6,7 @@
 		{
 			"type": "npm",
 			"script": "prelaunch",
-			"problemMatcher": "$esbuild-watch",
-			"isBackground": true,
+			"isBackground": false,
 			"presentation": {
 				"reveal": "always",
 				"revealProblems": "onProblem",
