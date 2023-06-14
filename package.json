@@ -8,10 +8,18 @@
   "license": "AGPL-3.0-or-later",
   "displayName": "Tidal Strudel",
   "description": "VSCode extension to write and play Strudel tunes",
-  "icon": "assets/strudel_icon_128.png",
+  "icon": "assets/strudel_icon_256.png",
+  "galleryBanner": {
+    "theme": "dark",
+    "color": "#222222"
+  },
   "main": "./out/extension.js",
-  "homepage": "https://framagit.org/roipoussiere/strudel-vscode",
+  "homepage": "https://strudel.tidalcycles.org",
   "bugs": "https://framagit.org/roipoussiere/strudel-vscode/-/issues",
+  "sponsor": {
+    "url": "https://opencollective.com/tidalcycles"
+  },
+  "qna": "https://github.com/tidalcycles/strudel/discussions",
   "repository": {
     "type": "git",
     "url": "https://framagit.org/roipoussiere/strudel-vscode"
