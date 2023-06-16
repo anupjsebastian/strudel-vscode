@@ -14,5 +14,8 @@
     }, {
         "match": "^\\[webaudio\\].*$",
         "name": "string"
+    }, {
+        "match": "^\\[query\\].*$",
+        "name": "comment"
     }]
 }
