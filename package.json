@@ -171,7 +171,7 @@
   "devDependencies": {
     "@strudel.cycles/core": "^0.8.1",
     "@strudel.cycles/mini": "^0.8.1",
-    "@strudel.cycles/soundfonts": "^0.8.0",
+    "@strudel.cycles/soundfonts": "^0.8.1",
     "@strudel.cycles/tonal": "^0.8.1",
     "@strudel.cycles/transpiler": "^0.8.1",
     "@strudel.cycles/webaudio": "^0.8.1",
