@@ -61,7 +61,8 @@
         "icon": {
           "dark": "assets/strudel_icon_32.png",
           "light": "assets/strudel_icon_32.png"
-        }
+        },
+        "configuration": "./syntaxes/strudel_language-configuration.json"
       },
       {
         "id": "strudelLog"
