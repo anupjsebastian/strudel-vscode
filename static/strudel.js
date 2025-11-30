@@ -18,7 +18,7 @@ console.logs = [];
 let sliderValues = {};
 
 // sliderWithID is called by transpiled code
-const sliderWithID = (id, value, min, max) => {
+const sliderWithID = (id, value, min, max, step) => {
 	sliderValues[id] = value;
 	return core.ref(() => sliderValues[id]);
 };
@@ -86,8 +86,7 @@ let tune = ' ';
 function connect() {
 	try {
 		initSound();
-		repl.setPattern(' ');
-		repl.start();
+		// Don't set or start pattern on connect - wait for user to play
 		vscode.postMessage({
 			type: 'status',
 			value: 'connected'
