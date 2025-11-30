@@ -1,8 +1,17 @@
 # Strudel extension for VSCode
 
+> **Note**: This is a fork of [roipoussiere/strudel-vscode](https://framagit.org/roipoussiere/strudel-vscode) with updated Strudel packages (v1.2.x) and modern feature support.
+
 A VSCode/VSCodium extension to write and run [Strudel](https://strudel.tidalcycles.org/) tunes for live coding.
 
 ![](./images/full_screenshot.png)
+
+## What's New in This Fork
+
+- ✅ Updated to latest Strudel packages (`@strudel/*` v1.2.x)
+- ✅ Support for `slider()` function (static values)
+- ✅ Compatible with modern Strudel patterns and features
+- ✅ Fixed "sliderWithID is not defined" errors
 
 ## Installation
 
@@ -62,9 +71,10 @@ See [CONTRIBUTING.md](contribution guide)
 
 ### Extension source code
 
-- credits: Nathanaël Jourdane and contributors
-- license: [AGPL-3.0](./LICENSE)
-- source: https://framagit.org/roipoussiere/strudel-vscode
+- Original author: Nathanaël Jourdane (roipoussiere)
+- Original source: [framagit.org/roipoussiere/strudel-vscode](https://framagit.org/roipoussiere/strudel-vscode)
+- This fork: Updates and maintenance by contributors
+- License: [AGPL-3.0](./LICENSE)
 
 ### Strudel engine
 

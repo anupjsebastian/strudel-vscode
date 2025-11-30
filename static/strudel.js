@@ -1,9 +1,9 @@
-import * as core from '@strudel.cycles/core';
-import * as mini from '@strudel.cycles/mini';
-import * as webaudio from '@strudel.cycles/webaudio';
-import * as tonal from '@strudel.cycles/tonal';
-import { registerSoundfonts } from '@strudel.cycles/soundfonts';
-import { transpiler } from '@strudel.cycles/transpiler';
+import * as core from '@strudel/core';
+import * as mini from '@strudel/mini';
+import * as webaudio from '@strudel/webaudio';
+import * as tonal from '@strudel/tonal';
+import { registerSoundfonts } from '@strudel/soundfonts';
+import { transpiler } from '@strudel/transpiler';
 
 const vscode = acquireVsCodeApi();
 const ctx = webaudio.getAudioContext();
@@ -14,12 +14,34 @@ const domInfoText = document.getElementById('strudel-info');
 console.defaultLog = console.log.bind(console);
 console.logs = [];
 
-webaudio.initAudioOnFirstClick();
-core.evalScope(core.controls, core, mini, webaudio, tonal);
+// Slider implementation for VSCode (no UI, just values)
+let sliderValues = {};
 
-console.log = function() {
-    console.defaultLog.apply(console, arguments);
-    console.logs.push(Array.from(arguments));
+// sliderWithID is called by transpiled code
+const sliderWithID = (id, value, min, max) => {
+	sliderValues[id] = value;
+	return core.ref(() => sliderValues[id]);
+};
+
+// slider is the user-facing function (gets transpiled to sliderWithID)
+const slider = (value, min = 0, max = 1, step) => {
+	console.warn('slider() should be transpiled - using static value');
+	return core.pure(value);
+};
+
+webaudio.initAudioOnFirstClick();
+core.evalScope(
+	core.controls,
+	core,
+	mini,
+	webaudio,
+	tonal,
+	{ sliderWithID, slider }
+);
+
+console.log = function () {
+	console.defaultLog.apply(console, arguments);
+	console.logs.push(Array.from(arguments));
 	vscode.postMessage({
 		type: 'log',
 		value: arguments[0]
@@ -133,7 +155,7 @@ function showPianoRoll(shouldShow) {
 }
 
 domConnectBtn.addEventListener('click', event => {
-	if ( connect(event.target) ) {
+	if (connect(event.target)) {
 		event.target.style.display = 'none';
 		domInfoText.style.display = 'block';
 		domInfoText.innerText = '✅ Audio Connected';
@@ -153,5 +175,5 @@ window.addEventListener('message', event => {
 		case 'stop':
 			stop();
 			break;
-		}
+	}
 });

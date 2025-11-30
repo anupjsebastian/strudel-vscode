@@ -3,7 +3,7 @@
   "version": "0.2.1",
   "publisher": "roipoussiere",
   "engines": {
-    "vscode": "^1.69.0"
+    "vscode": "^1.85.0"
   },
   "license": "AGPL-3.0-or-later",
   "displayName": "Tidal Strudel",
@@ -14,15 +14,12 @@
     "color": "#222222"
   },
   "browser": "./dist/extension.js",
-  "homepage": "https://strudel.tidalcycles.org",
-  "bugs": "https://framagit.org/roipoussiere/strudel-vscode/-/issues",
-  "sponsor": {
-    "url": "https://opencollective.com/tidalcycles"
-  },
+  "homepage": "https://github.com/anupjsebastian/strudel-vscode",
+  "bugs": "https://github.com/anupjsebastian/strudel-vscode/issues",
   "qna": "https://github.com/tidalcycles/strudel/discussions",
   "repository": {
     "type": "git",
-    "url": "https://framagit.org/roipoussiere/strudel-vscode"
+    "url": "https://github.com/anupjsebastian/strudel-vscode"
   },
   "categories": [
     "Other"
@@ -170,12 +167,12 @@
     "pack": "npm run vsce-base && mkdir -p ./dist/vsix/ && mv ./*.vsix ./dist/vsix/"
   },
   "devDependencies": {
-    "@strudel.cycles/core": "^0.8.1",
-    "@strudel.cycles/mini": "^0.8.1",
-    "@strudel.cycles/soundfonts": "^0.8.1",
-    "@strudel.cycles/tonal": "^0.8.1",
-    "@strudel.cycles/transpiler": "^0.8.1",
-    "@strudel.cycles/webaudio": "^0.8.1",
+    "@strudel/core": "^1.2.5",
+    "@strudel/mini": "^1.2.5",
+    "@strudel/soundfonts": "^1.2.5",
+    "@strudel/tonal": "^1.2.5",
+    "@strudel/transpiler": "^1.2.5",
+    "@strudel/webaudio": "^1.2.6",
     "@types/vscode": "^1.69.0",
     "@types/web": "^0.0.99",
     "@typescript-eslint/eslint-plugin": "^5.59.9",
